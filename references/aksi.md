@@ -6,6 +6,10 @@
 
 Tanda: **†** = tidak tercantum di halaman dokumentasi instalasi.
 
+Neo Feeder 4.x mencantumkan 247 aksi di halaman `#/webservice` — 223 aksi di sini plus 24 aksi
+baru (monitoring akademik, restore, resync lulus/DO, klaim mahasiswa lampau, Generic CRUD, …).
+Lihat `katalog-ws-v4.md`; aksi baru itu belum diverifikasi lewat panggilan.
+
 Cara memastikan sebuah aksi ada: `GetDictionary` dengan `{"fungsi":"<NamaAksi>"}`.
 `error_code 13` = tidak ada entri kamus — belum tentu aksinya tidak ada (`GetKurikulum`
 menjawab 13 tapi berfungsi). Jangan memanggil nama karangan langsung: aksi tak dikenal

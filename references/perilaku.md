@@ -17,7 +17,8 @@ Konsekuensi:
 
 `GetDictionary` tanpa `fungsi` menjawab `error_code 400` ("Fungsi tidak boleh kosong"), bukan
 daftar fungsi. Tidak ada aksi yang mengembalikan katalog lengkap; katalog instalasi ada di
-halaman HTML `GET https://<host>/ws/<file>.php`.
+halaman HTML `GET https://<host>/ws/<file>.php` (3.x) dan, di Neo Feeder 4.x, di halaman
+`#/webservice` yang isinya bisa diambil tanpa login dengan `scripts/katalog_ws.py extract`.
 
 **Pengecualian yang sudah terbukti:** `GetKurikulum` menjawab `error_code 13` pada `GetDictionary`
 tetapi **berfungsi normal** saat dipanggil. Jadi `error_code 13` membuktikan "tidak ada entri
@@ -129,6 +130,12 @@ input pengguna mentah.
 Cek `GetPeriode` (berisi `periode_pelaporan` dan `tipe_periode` per prodi) sebelum menyalahkan
 data atau kode.
 
+Semester yang sudah tutup hanya bisa ditulis lewat **Pembukaan Periode Lampau** yang disetujui
+PDDIKTI-Admin (Tipe 1 histori, Tipe 2 transaksi perkuliahan, Tipe 3 klaim mahasiswa lampau);
+hak aksesnya turun ke Feeder saat Sinkronisasi dan terbaca lewat `GetPeriodeLampau`. NIM, data
+pokok mahasiswa, prodi/semester masuk, dan data Lulus/DO yang sudah tersinkron **tidak bisa**
+diubah dari Feeder sama sekali. Rincian: `panduan-pelaporan.md` Tab 5.
+
 **`InsertPeriodePerkuliahan` pada (prodi, semester) yang sudah ada bersifat no-op** — menjawab
 `0` tanpa mengubah apa pun. Yang menimpa data lama adalah `UpdatePeriodePerkuliahan`, dan ia
 menimpa **seluruh** kolom dengan isi `record`. Baca dulu baris lamanya bila hanya ingin mengubah
@@ -183,3 +190,15 @@ Banyak `Get*` menyertakan `status_sync` (`"belum sync"` / `"sudah sync"`). Itu s
 **Neo Feeder lokal ke PDDikti pusat**, bukan status sinkronisasi SIAKAD ke Feeder. Baris yang baru
 ditulis lewat web service selalu `belum sync`, dan beberapa validasi (mis. Lulus/DO) hanya
 menerima data yang sudah `sudah sync`.
+
+## 16. Kode penolakan akses (dari halaman Webservice 4.x)
+
+| `error_code` | Arti | Tindakan |
+|---|---|---|
+| `12` | Username/password salah pada `GetToken` (terukur) | Periksa kredensial akun Feeder |
+| `100` | Token tidak valid (menurut halaman Webservice) | Ambil token baru dengan `GetToken` |
+| `105` | Token kedaluwarsa (terukur) | Ambil token baru, ulangi **sekali** |
+| `106` | Hak akses tidak sesuai (menurut halaman Webservice) | Akun tidak berhak atas aksi/prodi itu; cek hak akses WS Live/Sandbox di `#/pengaturan/pengguna` |
+| `403` | Whitelist IP berisi entri dan IP pemanggil tidak diizinkan | Daftarkan IP **egress** server SIAKAD berstatus Aktif di `#/webservice/whitelist`, atau kosongkan tabel. Kegagalan DNS/pembacaan aturan juga menolak (gagal-tertutup) |
+
+`100`, `106`, dan `403` diambil dari dokumentasi halaman, belum dipicu dalam pengujian skill ini.

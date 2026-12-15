@@ -1,5 +1,8 @@
 # Alur pelaporan & aturan baru Neo Feeder 3.1
 
+Versi operator (6 tahap menu, Checkpoint 1/2, perbaikan data & periode lampau Tipe 1/2/3)
+ada di `panduan-pelaporan.md`. File ini fokus pada rantai ID yang dibutuhkan integrasi.
+
 ## Rantai ketergantungan
 
 Tiap langkah butuh ID dari langkah di atasnya. Melompat = `error_code 15` atau error "tidak

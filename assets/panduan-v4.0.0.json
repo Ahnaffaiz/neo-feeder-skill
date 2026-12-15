@@ -1,0 +1,824 @@
+{
+ "flowSteps": [
+  {
+   "phase": "Tahap 1",
+   "title": "Master Referensi & Pengaturan Awal",
+   "icon": "settings_suggest",
+   "color": "blue-8",
+   "desc": "Menyiapkan skala konversi nilai (A/B/C/D/E) per program studi dan menetapkan tanggal kalender akademik periode perkuliahan.",
+   "menus": [
+    {
+     "name": "Skala Nilai",
+     "route": "/bobotnilai"
+    },
+    {
+     "name": "Periode Perkuliahan",
+     "route": "/dayatampung"
+    },
+    {
+     "name": "Pengaturan Periode",
+     "route": "/pengaturan/periode"
+    }
+   ],
+   "wsList": [
+    "GetSkalaNilaiProdi",
+    "InsertSkalaNilaiProdi",
+    "GetPeriodePerkuliahan",
+    "InsertPeriodePerkuliahan"
+   ]
+  },
+  {
+   "phase": "Tahap 2",
+   "title": "Master Dosen & Kurikulum Mata Kuliah",
+   "icon": "menu_book",
+   "color": "indigo-8",
+   "desc": "Menetapkan penugasan dosen homebase di semester aktif, membuat master mata kuliah, serta menyusun paket kurikulum semester.",
+   "menus": [
+    {
+     "name": "Penugasan Dosen",
+     "route": "/penugasan_dosen"
+    },
+    {
+     "name": "Mata Kuliah",
+     "route": "/list_matkul"
+    },
+    {
+     "name": "Kurikulum",
+     "route": "/kurikulum"
+    }
+   ],
+   "wsList": [
+    "GetListPenugasanDosen",
+    "InsertPenugasanDosen",
+    "GetMataKuliah",
+    "InsertMataKuliah",
+    "GetKurikulum",
+    "InsertKurikulum"
+   ]
+  },
+  {
+   "phase": "Tahap 3",
+   "title": "Biodata & Registrasi Mahasiswa",
+   "icon": "school",
+   "color": "teal-8",
+   "desc": "Mendaftarkan biodata mahasiswa baru/pindahan beserta riwayat pendidikan masuk dan nomor registrasi induk.",
+   "menus": [
+    {
+     "name": "Daftar Mahasiswa",
+     "route": "/mahasiswa"
+    },
+    {
+     "name": "Monitoring Akademik",
+     "route": "/mahasiswa/monitoring-akademik"
+    }
+   ],
+   "wsList": [
+    "GetListMahasiswa",
+    "InsertBiodataMahasiswa",
+    "InsertRiwayatPendidikanMahasiswa"
+   ]
+  },
+  {
+   "phase": "Tahap 4",
+   "title": "Kelas Perkuliahan, KRS, & Aktivitas MBKM",
+   "icon": "class",
+   "color": "deep-purple-8",
+   "desc": "Membuka kelas perkuliahan reguler, memasang dosen pengampu, mendaftarkan KRS peserta kelas, serta mencatat kegiatan MBKM/Aktivitas Mahasiswa.",
+   "menus": [
+    {
+     "name": "Kelas Perkuliahan",
+     "route": "/kelaskuliah"
+    },
+    {
+     "name": "Aktivitas Mahasiswa & Kampus Merdeka",
+     "route": "/aktivitasmahasiswa"
+    }
+   ],
+   "wsList": [
+    "GetListKelasKuliah",
+    "InsertKelasKuliah",
+    "InsertDosenPengajarKelasKuliah",
+    "InsertPesertaKelasKuliah",
+    "InsertAktivitasMahasiswa"
+   ]
+  },
+  {
+   "phase": "Tahap 5",
+   "title": "Input Nilai & Hitung Aktivitas Kuliah",
+   "icon": "grade",
+   "color": "amber-9",
+   "desc": "Menginput nilai akhir perkuliahan (angka/huruf/indeks), konversi nilai MBKM, dan mengeksekusi perhitungan otomatis beban SKS serta IPS/IPK.",
+   "menus": [
+    {
+     "name": "Nilai Perkuliahan",
+     "route": "/nilaikuliah"
+    },
+    {
+     "name": "Hitung Aktivitas Perkuliahan Mahasiswa",
+     "route": "/HitungAK"
+    },
+    {
+     "name": "Konversi Aktivitas Mahasiswa",
+     "route": "/nilaiaktmhs"
+    }
+   ],
+   "wsList": [
+    "GetListNilaiPerkuliahanKelas",
+    "UpdateNilaiPerkuliahanKelas",
+    "GetPerhitunganSKS",
+    "InsertKonversiKampusMerdeka"
+   ]
+  },
+  {
+   "phase": "Tahap 6",
+   "title": "Kelulusan, Rekapitulasi, & Validasi Final",
+   "icon": "verified",
+   "color": "green-8",
+   "desc": "Mencatat mahasiswa lulus/yudisium/keluar, menghitung transkrip kumulatif, memeriksa rekapitulasi checkpoint pelaporan, validasi feeder, dan sinkronisasi ke PDDIKTI.",
+   "menus": [
+    {
+     "name": "Mahasiswa Lulus / Dropout",
+     "route": "/mahasiswalulusdo"
+    },
+    {
+     "name": "Perhitungan Transkrip Angkatan",
+     "route": "/perhitungan_transkrip_angkatan"
+    },
+    {
+     "name": "Pelaporan Mahasiswa Per Checkpoint",
+     "route": "/rekapitulasi/checkpoint"
+    },
+    {
+     "name": "Pelaporan Mahasiswa Per Checkpoint Detail",
+     "route": "/rekapitulasi/checkpointparam"
+    },
+    {
+     "name": "Validasi Feeder",
+     "route": "/pengaturan/validasifeeder/1"
+    },
+    {
+     "name": "Sinkronisasi PDDIKTI",
+     "route": "/synchronize"
+    }
+   ],
+   "wsList": [
+    "GetListMahasiswaLulusDO",
+    "HitungTranskripAngkatan",
+    "GetRekapLaporan"
+   ]
+  }
+ ],
+ "menuCategories": [
+  {
+   "title": "Mahasiswa",
+   "icon": "people",
+   "items": [
+    {
+     "name": "Daftar Mahasiswa",
+     "icon": "person",
+     "shortDesc": "Biodata lengkap & histori akademik mahasiswa",
+     "fullDesc": "Menyimpan identitas lengkap (NIK, nama ibu kandung, tanggal lahir), data orang tua, riwayat pendidikan prodi, nilai transfer, KRS, KHS, transkrip, hingga prestasi mahasiswa.",
+     "rules": "Pastikan NIK valid 16 digit dan nama ibu kandung terisi untuk validasi Dukcapil saat sinkronisasi.",
+     "ws": [
+      "GetListMahasiswa",
+      "InsertBiodataMahasiswa",
+      "UpdateRiwayatPendidikanMahasiswa"
+     ],
+     "route": "/mahasiswa"
+    },
+    {
+     "name": "Monitoring Akademik",
+     "icon": "visibility",
+     "shortDesc": "Audit kelayakan & kepatuhan pelaporan mahasiswa",
+     "fullDesc": "Memantau status mahasiswa aktif, cuti, non-aktif, batas masa studi, dan perkembangan capaian SKS.",
+     "rules": "Gunakan filter program studi dan angkatan untuk memudahkan audit data.",
+     "ws": [
+      "GetAktivitasKuliahMahasiswa"
+     ],
+     "route": "/mahasiswa/monitoring-akademik"
+    },
+    {
+     "name": "Daftar Mahasiswa Hapus",
+     "icon": "delete_sweep",
+     "shortDesc": "Antrean & log pengajuan hapus mahasiswa",
+     "fullDesc": "Melihat antrean atau log mahasiswa yang diajukan penghapusan datanya dari sistem.",
+     "rules": "Penghapusan data mahasiswa hanya dapat dilakukan jika belum terikat transaksi nilai/KRS pada semester lampau yang terkunci.",
+     "ws": [
+      "DeleteBiodataMahasiswa",
+      "DeleteRiwayatPendidikanMahasiswa"
+     ],
+     "route": "/mahasiswa_delete"
+    }
+   ]
+  },
+  {
+   "title": "Dosen",
+   "icon": "school",
+   "items": [
+    {
+     "name": "Daftar Dosen",
+     "icon": "badge",
+     "shortDesc": "Master data dosen dan profil SDM perguruan tinggi",
+     "fullDesc": "Menampilkan biodata dosen, NIDN/NUP, status kepegawaian, riwayat fungsional, kepangkatan, pendidikan formal, sertifikasi, dan penelitian.",
+     "rules": "Data master dosen bersumber dari PDDikti Pusat (sister/dosen). Penambahan dosen baru diarahkan melalui Sister/PDDIKTI.",
+     "ws": [
+      "GetListDosen",
+      "DetailBiodataDosen",
+      "GetRiwayatPendidikanDosen"
+     ],
+     "route": "/dosen"
+    },
+    {
+     "name": "Penugasan Dosen",
+     "icon": "assignment_ind",
+     "shortDesc": "Penugasan homebase dosen per semester ajaran",
+     "fullDesc": "Menetapkan program studi penugasan dosen untuk semester berjalan beserta nomor surat tugas.",
+     "rules": "Wajib diisi setiap awal semester sebelum dosen dapat ditugaskan mengajar pada Kelas Perkuliahan.",
+     "ws": [
+      "GetListPenugasanDosen",
+      "GetListPenugasanSemuaDosen"
+     ],
+     "route": "/penugasan_dosen"
+    }
+   ]
+  },
+  {
+   "title": "Perkuliahan",
+   "icon": "menu_book",
+   "items": [
+    {
+     "name": "Mata Kuliah",
+     "icon": "book",
+     "shortDesc": "Katalog mata kuliah setiap program studi",
+     "fullDesc": "Mengelola kode mata kuliah, nama, SKS tatap muka, praktik, lapangan, jenis mata kuliah, dan silabus.",
+     "rules": "Kode mata kuliah tidak boleh duplikat di prodi yang sama.",
+     "ws": [
+      "GetMataKuliah",
+      "InsertMataKuliah",
+      "UpdateMataKuliah"
+     ],
+     "route": "/list_matkul"
+    },
+    {
+     "name": "Substansi Kuliah",
+     "icon": "subject",
+     "shortDesc": "Substansi pembelajaran yang tidak berdiri sebagai mata kuliah",
+     "fullDesc": "Mengelola substansi kuliah yang digunakan dalam aktivitas pembelajaran atau aktivitas mahasiswa.",
+     "rules": "Gunakan kode dan nama substansi yang konsisten dengan kebutuhan pelaporan program studi.",
+     "ws": [
+      "GetListSubstansiKuliah",
+      "InsertSubstansiKuliah",
+      "UpdateSubstansiKuliah"
+     ],
+     "route": "/substansi_matkul"
+    },
+    {
+     "name": "Kurikulum",
+     "icon": "account_tree",
+     "shortDesc": "Struktur kurikulum & pemetaan matkul per semester",
+     "fullDesc": "Menyusun paket kurikulum (misal Kurikulum 2024), semester mulai berlaku, aturan SKS wajib/pilihan, dan memetakan mata kuliah ke dalam semester.",
+     "rules": "Setiap mahasiswa terikat pada 1 kurikulum aktif program studinya.",
+     "ws": [
+      "GetKurikulum",
+      "InsertKurikulum",
+      "GetMatkulKurikulum",
+      "InsertMatkulKurikulum"
+     ],
+     "route": "/kurikulum"
+    },
+    {
+     "name": "Kelas Perkuliahan",
+     "icon": "class",
+     "shortDesc": "Manajemen rombongan belajar, dosen pengampu & peserta KRS",
+     "fullDesc": "Membuat nama kelas (contoh: IF-A), kapasitas, jadwal tatap muka, alokasi dosen pengajar beserta SKS ajarnya, dan pendaftaran peserta kelas (KRS).",
+     "rules": "Total bobot rencana evaluasi pada kelas harus berjumlah 100% jika menggunakan evaluasi terstruktur.",
+     "ws": [
+      "GetListKelasKuliah",
+      "InsertKelasKuliah",
+      "InsertDosenPengajarKelasKuliah",
+      "InsertPesertaKelasKuliah"
+     ],
+     "route": "/kelaskuliah"
+    },
+    {
+     "name": "Nilai Perkuliahan",
+     "icon": "grade",
+     "shortDesc": "Input nilai akhir dan evaluasi hasil belajar mahasiswa",
+     "fullDesc": "Mengisi nilai angka (0-100), nilai huruf (A, B, C, D, E), dan nilai indeks per mahasiswa pada kelas perkuliahan terkait.",
+     "rules": "Nilai huruf harus sesuai dengan tabel Skala Nilai Prodi yang berlaku pada semester tersebut.",
+     "ws": [
+      "GetListNilaiPerkuliahanKelas",
+      "UpdateNilaiPerkuliahanKelas"
+     ],
+     "route": "/nilaikuliah"
+    },
+    {
+     "name": "Aktivitas Kuliah Mahasiswa",
+     "icon": "assessment",
+     "shortDesc": "Status semester, IPS, IPK, dan beban SKS mahasiswa",
+     "fullDesc": "Melihat dan mengelola aktivitas perkuliahan mahasiswa per semester, meliputi status mahasiswa, IPS, IPK, SKS semester, dan total SKS.",
+     "rules": "Pastikan KRS dan nilai semester telah lengkap sebelum menetapkan hasil aktivitas kuliah.",
+     "ws": [
+      "GetAktivitasKuliahMahasiswa",
+      "InsertPerkuliahanMahasiswa",
+      "UpdatePerkuliahanMahasiswa"
+     ],
+     "route": "/aktivitaskuliah"
+    },
+    {
+     "name": "Hitung Aktivitas Perkuliahan Mahasiswa",
+     "icon": "calculate",
+     "shortDesc": "Menghitung ulang IPS, IPK, dan SKS mahasiswa",
+     "fullDesc": "Menghitung beban studi semester mahasiswa secara otomatis dari KRS dan nilai yang telah diinput.",
+     "rules": "Jalankan setelah seluruh nilai kelas pada semester terkait selesai diinput.",
+     "ws": [
+      "GetPerhitunganSKS"
+     ],
+     "route": "/HitungAK"
+    },
+    {
+     "name": "Aktivitas Mahasiswa & Kampus Merdeka",
+     "icon": "workspace_premium",
+     "shortDesc": "Kegiatan MBKM, KKN, Skripsi, Tesis, dan Lomba",
+     "fullDesc": "Mencatat aktivitas non-kelas reguler beserta dosen pembimbing/penguji, anggota kelompok mahasiswa, dan konversi pengakuan SKS / nilainya.",
+     "rules": "Kegiatan Kampus Merdeka wajib mengacu pada program kementerian yang valid.",
+     "ws": [
+      "GetListAktivitasMahasiswa",
+      "InsertAktivitasMahasiswa",
+      "InsertKonversiKampusMerdeka"
+     ],
+     "route": "/aktivitasmahasiswa"
+    },
+    {
+     "name": "Konversi Aktivitas Mahasiswa",
+     "icon": "published_with_changes",
+     "shortDesc": "Konversi aktivitas mahasiswa menjadi mata kuliah dan nilai",
+     "fullDesc": "Memetakan aktivitas MBKM atau aktivitas mahasiswa ke mata kuliah pengakuan beserta nilai dan bobot SKS.",
+     "rules": "Aktivitas mahasiswa dan mata kuliah pengakuan harus tersedia sebelum konversi dilakukan.",
+     "ws": [
+      "GetListKonversiKampusMerdeka",
+      "InsertKonversiKampusMerdeka",
+      "DeleteKonversiKampusMerdeka"
+     ],
+     "route": "/nilaiaktmhs"
+    },
+    {
+     "name": "Mahasiswa Lulus / Dropout",
+     "icon": "school",
+     "shortDesc": "Pelaporan yudisium kelulusan atau mutasi/DO",
+     "fullDesc": "Mendaftarkan mahasiswa yang telah menyelesaikan studi (SK Yudisium, Tanggal Kelulusan, Nomor Ijazah Nasional / PIN, IPK Akhir) atau mahasiswa keluar/DO.",
+     "rules": "Mahasiswa lulus wajib memiliki transkrip nilai lengkap dan total SKS memenuhi batas jenjang (cth: S1 minimal 144 SKS).",
+     "ws": [
+      "GetListMahasiswaLulusDO",
+      "InsertMahasiswaLulusDO"
+     ],
+     "route": "/mahasiswalulusdo"
+    },
+    {
+     "name": "Perhitungan Transkrip Angkatan",
+     "icon": "receipt_long",
+     "shortDesc": "Kalkulasi kumulatif nilai akhir transkrip",
+     "fullDesc": "Mengkalkulasi transkrip kumulatif mahasiswa per angkatan untuk memastikan nilai terbaik yang diakui.",
+     "rules": "Jalankan kalkulasi sebelum mencetak transkrip akhir atau sebelum pelaporan yudisium kelulusan.",
+     "ws": [
+      "HitungTranskripAngkatan",
+      "GetTranskripMahasiswa"
+     ],
+     "route": "/perhitungan_transkrip_angkatan"
+    },
+    {
+     "name": "Transkrip Mahasiswa",
+     "icon": "description",
+     "shortDesc": "Pemeriksaan transkrip individual mahasiswa",
+     "fullDesc": "Menampilkan riwayat nilai dan mata kuliah yang diakui dalam transkrip mahasiswa untuk pemeriksaan akhir.",
+     "rules": "Pastikan perhitungan transkrip angkatan telah dijalankan dan data nilai sudah lengkap.",
+     "ws": [
+      "GetTranskripMahasiswa"
+     ],
+     "route": "/cek_transkrip_mahasiswa"
+    }
+   ]
+  },
+  {
+   "title": "Pelengkap",
+   "icon": "extension",
+   "items": [
+    {
+     "name": "Skala Nilai",
+     "icon": "tune",
+     "shortDesc": "Konfigurasi rentang nilai huruf dan bobot mutu prodi",
+     "fullDesc": "Menentukan konversi nilai angka ke huruf (misal: 85-100 = A / 4.00) untuk masing-masing program studi dan semester berlaku.",
+     "rules": "Skala nilai harus didefinisikan sebelum penginputan nilai perkuliahan.",
+     "ws": [
+      "GetListSkalaNilaiProdi",
+      "InsertSkalaNilaiProdi"
+     ],
+     "route": "/bobotnilai"
+    },
+    {
+     "name": "Periode Perkuliahan",
+     "icon": "date_range",
+     "shortDesc": "Jadwal kalender akademik program studi",
+     "fullDesc": "Mengisi tanggal mulai perkuliahan, tanggal selesai perkuliahan, serta daya tampung mahasiswa per program studi.",
+     "rules": "Diisi setiap awal semester baru.",
+     "ws": [
+      "GetListPeriodePerkuliahan",
+      "InsertPeriodePerkuliahan"
+     ],
+     "route": "/dayatampung"
+    },
+    {
+     "name": "Semester",
+     "icon": "event_note",
+     "shortDesc": "Daftar master semester PDDIKTI",
+     "fullDesc": "Menampilkan daftar kode semester (contoh: 20241 = 2024 Ganjil, 20242 = 2024 Genap, 20243 = Pendek).",
+     "rules": "Data semester bersifat referensi standar nasional.",
+     "ws": [
+      "GetSemester"
+     ],
+     "route": "/semester"
+    },
+    {
+     "name": "Webservice",
+     "icon": "api",
+     "shortDesc": "Dokumentasi & Live Testing API Neo Feeder",
+     "fullDesc": "Menyediakan katalog lengkap fungsi WS, parameter request, contoh JSON, dan konsol pengujian interaktif.",
+     "rules": "Whitelist kosong mengizinkan semua IP; jika ada entri, hanya IP/domain aktif yang cocok yang diizinkan, selain akses internal server. Autentikasi tetap berlaku. Gunakan Sandbox untuk simulasi sebelum eksekusi ke Live.",
+     "ws": [
+      "GetDictionary",
+      "GetToken"
+     ],
+     "route": "/webservice"
+    },
+    {
+     "name": "Panduan & Alur Input",
+     "icon": "menu_book",
+     "shortDesc": "Panduan alur kerja dan kamus fungsi Neo Feeder",
+     "fullDesc": "Menjelaskan urutan input data, fungsi setiap menu, penggunaan Web Service, checkpoint, dan pembukaan periode lampau.",
+     "rules": "Gunakan sebagai acuan sebelum input, validasi, dan sinkronisasi data.",
+     "ws": [],
+     "route": "/panduan-feeder"
+    }
+   ]
+  },
+  {
+   "title": "Rekapitulasi",
+   "icon": "assessment",
+   "items": [
+    {
+     "name": "Rekap Pelaporan",
+     "fullDesc": "Menampilkan ringkasan jumlah dan kesiapan data pelaporan pada semester aktif.",
+     "rules": "Pilih program studi dan semester yang sesuai sebelum membaca rekap.",
+     "ws": [
+      "GetRekapLaporan"
+     ],
+     "route": "/rekapitulasi/rekap_pelaporan"
+    },
+    {
+     "name": "Jumlah Dosen",
+     "fullDesc": "Merekap jumlah dosen dan aktivitas penugasannya menurut program studi dan periode.",
+     "rules": "Pastikan penugasan dosen pada semester terkait sudah diperbarui.",
+     "ws": [
+      "GetListDosen"
+     ],
+     "route": "/rekapitulasi/jumlah_dosen"
+    },
+    {
+     "name": "Jumlah Mahasiswa",
+     "fullDesc": "Merekap jumlah mahasiswa berdasarkan status, program studi, angkatan, dan periode pelaporan.",
+     "rules": "Gunakan filter yang sama saat membandingkan angka dengan laporan lain.",
+     "ws": [
+      "GetListMahasiswa"
+     ],
+     "route": "/rekapitulasi/jumlah_mahasiswa"
+    },
+    {
+     "name": "Rekap IPS Mahasiswa",
+     "fullDesc": "Menampilkan rekap IPS mahasiswa per semester untuk pemeriksaan hasil aktivitas kuliah.",
+     "rules": "Hitung aktivitas perkuliahan mahasiswa terlebih dahulu agar IPS sudah mutakhir.",
+     "ws": [
+      "GetAktivitasKuliahMahasiswa"
+     ],
+     "route": "/rekapitulasi/ips_mahasiswa"
+    },
+    {
+     "name": "KRS Mahasiswa",
+     "fullDesc": "Merekap mata kuliah yang diambil mahasiswa pada semester terpilih.",
+     "rules": "Pastikan peserta kelas dan periode semester sudah benar.",
+     "ws": [
+      "GetPesertaKelasKuliah"
+     ],
+     "route": "/rekapitulasi/krs_mahasiswa"
+    },
+    {
+     "name": "KHS Mahasiswa",
+     "fullDesc": "Merekap hasil studi dan nilai mahasiswa pada semester terpilih.",
+     "rules": "Pastikan nilai perkuliahan telah lengkap dan tersimpan.",
+     "ws": [
+      "GetListNilaiPerkuliahanKelas"
+     ],
+     "route": "/rekapitulasi/khs_mahasiswa"
+    },
+    {
+     "name": "Laporan Status Mahasiswa",
+     "fullDesc": "Menampilkan status aktif, cuti, nonaktif, lulus, dan keluar untuk kebutuhan evaluasi pelaporan.",
+     "rules": "Periksa kesesuaian status dengan aktivitas kuliah mahasiswa.",
+     "ws": [
+      "GetStatusMahasiswa"
+     ],
+     "route": "/rekapitulasi/laporan_status_mahasiswa"
+    },
+    {
+     "name": "Laporan SKS Dosen Mengajar",
+     "fullDesc": "Merekap beban SKS mengajar dosen dari kelas perkuliahan pada semester tertentu.",
+     "rules": "Penugasan dosen dan bobot SKS ajar pada kelas harus sudah lengkap.",
+     "ws": [
+      "GetDosenPengajarKelasKuliah"
+     ],
+     "route": "/rekapitulasi/laporan_sks_dosen_mengajar"
+    },
+    {
+     "name": "Pelaporan Mahasiswa Per Checkpoint",
+     "fullDesc": "Merekapitulasi data pelaporan mahasiswa masuk (Checkpoint I) dan mahasiswa keluar (Checkpoint II) per program studi dalam format ringkasan tabel PDDIKTI.",
+     "rules": "Pilih semester dan checkpoint (Checkpoint I atau Checkpoint II) yang ingin digenerate.",
+     "ws": [
+      "GetRekapLaporan"
+     ],
+     "route": "/rekapitulasi/checkpoint"
+    },
+    {
+     "name": "Pelaporan Mahasiswa Per Checkpoint Detail",
+     "fullDesc": "Memeriksa detail kelengkapan status pelaporan mahasiswa masuk, mahasiswa keluar, dan aktivitas perkuliahan seluruh program studi secara terperinci sebelum sinkronisasi.",
+     "rules": "Pilih semester dan checkpoint untuk melihat rincian status data setiap program studi secara komprehensif.",
+     "ws": [
+      "GetRekapLaporan"
+     ],
+     "route": "/rekapitulasi/checkpointparam"
+    },
+    {
+     "name": "Grafik Pelaporan",
+     "fullDesc": "Menampilkan grafik dan tabel pelaporan per program studi dan periode perkuliahan, meliputi status AKM mahasiswa terdaftar, mahasiswa belum memiliki AKM, jumlah dosen, mahasiswa lulus/keluar, serta rekap AKM dan KRS. Grafik dapat diunduh dalam format PNG.",
+     "rules": "Pilih periode perkuliahan dan jenis grafik, lalu gunakan pencarian program studi bila diperlukan. Grafik menampilkan maksimal 20 program studi dengan jumlah terbesar; tabel memuat seluruh hasil pencarian. Bandingkan laporan menggunakan periode dan filter yang sama, serta periksa penanda AKM di luar populasi dan registrasi keluar tanpa periode.",
+     "ws": [],
+     "route": "/grafikpelaporan"
+    }
+   ]
+  },
+  {
+   "title": "Pengaturan",
+   "icon": "settings",
+   "items": [
+    {
+     "name": "Pengaturan Database",
+     "fullDesc": "Memilih database Live untuk pelaporan resmi atau Sandbox untuk simulasi dan pengujian.",
+     "rules": "Pastikan target database benar sebelum melakukan perubahan data.",
+     "ws": [],
+     "route": "/pengaturan/sandbox"
+    },
+    {
+     "name": "Pengaturan Periode",
+     "fullDesc": "Menetapkan semester aktif yang menjadi acuan filter dan transaksi aplikasi.",
+     "rules": "Ubah periode dengan hati-hati karena memengaruhi konteks data seluruh menu.",
+     "ws": [
+      "GetSemester"
+     ],
+     "route": "/pengaturan/periode"
+    },
+    {
+     "name": "Pengaturan Transkrip",
+     "fullDesc": "Mengatur ketentuan mata kuliah dan nilai yang digunakan dalam perhitungan transkrip.",
+     "rules": "Pastikan kebijakan transkrip sesuai ketentuan akademik perguruan tinggi.",
+     "ws": [],
+     "route": "/pengaturan/transkrip"
+    },
+    {
+     "name": "Validasi Feeder",
+     "fullDesc": "Memindai data lokal terhadap aturan validasi PDDIKTI dan menampilkan data yang perlu diperbaiki.",
+     "rules": "Perbaiki error validasi sebelum menjalankan sinkronisasi.",
+     "ws": [],
+     "route": "/pengaturan/validasifeeder/1"
+    },
+    {
+     "name": "Update Kode Registrasi",
+     "fullDesc": "Memperbarui kode registrasi mahasiswa agar sesuai dengan identitas riwayat pendidikan.",
+     "rules": "Verifikasi mahasiswa sasaran dan hasil perubahan sebelum melanjutkan proses lain.",
+     "ws": [],
+     "route": "/pengaturan/update_kode_registrasi"
+    },
+    {
+     "name": "Update Aplikasi",
+     "fullDesc": "Memeriksa dan menjalankan pembaruan versi aplikasi Neo Feeder.",
+     "rules": "Pastikan koneksi, cadangan, dan layanan aplikasi siap sebelum pembaruan.",
+     "ws": [],
+     "route": "/pengaturan/update_aplikasi"
+    },
+    {
+     "name": "Daftar Pengguna dan Hak Akses",
+     "fullDesc": "Menampilkan seluruh akun pengguna terdaftar, status keaktifan akun, unit organisasi/program studi, serta matriks hak akses Web UI dan Web Service (Live & Sandbox).",
+     "rules": "Gunakan fitur ini untuk memeriksa status hak akses akun pengguna dan menelusuri riwayat log aktivitas pengguna terkait.",
+     "ws": [
+      "GetPengguna"
+     ],
+     "route": "/pengaturan/pengguna"
+    },
+    {
+     "name": "Log Aplikasi",
+     "fullDesc": "Menampilkan riwayat aktivitas perubahan database beserta pengguna, waktu, dan rincian data.",
+     "rules": "Gunakan filter untuk menelusuri aktivitas dan jangan mengubah data log secara manual.",
+     "ws": [],
+     "route": "/logfeeder"
+    }
+   ]
+  },
+  {
+   "title": "Export Data",
+   "icon": "file_download",
+   "items": [
+    {
+     "name": "Mahasiswa",
+     "fullDesc": "Mengekspor data mahasiswa untuk pemeriksaan atau pengolahan lanjutan.",
+     "rules": "Tentukan filter data sebelum mengunduh file.",
+     "ws": [],
+     "route": "/export/mahasiswa"
+    },
+    {
+     "name": "Nilai Transfer",
+     "fullDesc": "Mengekspor nilai transfer mahasiswa beserta mata kuliah asal dan pengakuannya.",
+     "rules": "Pastikan data nilai transfer sudah lengkap.",
+     "ws": [],
+     "route": "/export/nilaitf"
+    },
+    {
+     "name": "Penugasan Dosen",
+     "fullDesc": "Mengekspor daftar penugasan dosen pada periode pelaporan.",
+     "rules": "Pilih semester yang sesuai.",
+     "ws": [],
+     "route": "/export/penugasandosen"
+    },
+    {
+     "name": "Mata Kuliah",
+     "fullDesc": "Mengekspor master mata kuliah program studi.",
+     "rules": "Gunakan filter program studi yang benar.",
+     "ws": [],
+     "route": "/export/matakuliah"
+    },
+    {
+     "name": "Kelas Perkuliahan",
+     "fullDesc": "Mengekspor kelas perkuliahan beserta informasi utamanya.",
+     "rules": "Pilih semester dan program studi sebelum ekspor.",
+     "ws": [],
+     "route": "/export/kelasperkuliahan"
+    },
+    {
+     "name": "Kelas Perkuliahan Rencana Evaluasi",
+     "fullDesc": "Mengekspor komponen dan bobot rencana evaluasi setiap kelas.",
+     "rules": "Pastikan rencana evaluasi kelas sudah tersimpan.",
+     "ws": [],
+     "route": "/export/kelasperkuliahanrencanaevaluasi"
+    },
+    {
+     "name": "KRS Mahasiswa",
+     "fullDesc": "Mengekspor daftar peserta dan mata kuliah KRS mahasiswa.",
+     "rules": "Pilih semester pelaporan yang sesuai.",
+     "ws": [],
+     "route": "/export/krsmahasiswa"
+    },
+    {
+     "name": "Nilai Komponen Evaluasi",
+     "fullDesc": "Mengekspor nilai setiap komponen evaluasi kelas.",
+     "rules": "Pastikan komponen evaluasi dan nilainya sudah lengkap.",
+     "ws": [],
+     "route": "/export/nilaikomponenevaluasi"
+    },
+    {
+     "name": "Aktivitas Mengajar Dosen",
+     "fullDesc": "Mengekspor aktivitas dan beban mengajar dosen per kelas.",
+     "rules": "Periksa penugasan dosen dan SKS ajarnya.",
+     "ws": [],
+     "route": "/export/aktmengajardosen"
+    },
+    {
+     "name": "Aktivitas Kuliah",
+     "fullDesc": "Mengekspor aktivitas kuliah mahasiswa per semester.",
+     "rules": "Hitung dan periksa AKM sebelum ekspor.",
+     "ws": [],
+     "route": "/export/aktkuliah"
+    },
+    {
+     "name": "Mahasiswa Lulus / DO",
+     "fullDesc": "Mengekspor data mahasiswa lulus, keluar, atau dropout.",
+     "rules": "Gunakan filter periode keluar yang benar.",
+     "ws": [],
+     "route": "/export/mhslulusdo"
+    },
+    {
+     "name": "Transkrip",
+     "fullDesc": "Mengekspor data transkrip nilai mahasiswa.",
+     "rules": "Jalankan perhitungan transkrip terlebih dahulu.",
+     "ws": [],
+     "route": "/export/transkip"
+    }
+   ]
+  },
+  {
+   "title": "Sinkronisasi",
+   "icon": "sync",
+   "items": [
+    {
+     "name": "Sinkronisasi PDDIKTI",
+     "fullDesc": "Mengirim perubahan data lokal dan menarik pembaruan dari server PDDIKTI.",
+     "rules": "Gunakan database Live, selesaikan validasi, dan pastikan koneksi stabil.",
+     "ws": [],
+     "route": "/synchronize"
+    },
+    {
+     "name": "Sinkronisasi Pengguna",
+     "fullDesc": "Menyelaraskan data pengguna yang berwenang mengakses aplikasi.",
+     "rules": "Jalankan hanya saat diperlukan dan periksa kembali hak akses pengguna.",
+     "ws": [],
+     "route": "/synchronize-pengguna"
+    },
+    {
+     "name": "Sinkronisasi PDDIKTI Table",
+     "fullDesc": "Menjalankan sinkronisasi berdasarkan tabel data tertentu untuk penanganan terarah.",
+     "rules": "Pilih tabel dengan tepat dan hindari menjalankan mutasi yang tidak diperlukan.",
+     "ws": [],
+     "route": "/synchronize-table"
+    },
+    {
+     "name": "FAQ PDDIKTI",
+     "fullDesc": "Menampilkan daftar pertanyaan dan jawaban umum terkait penggunaan serta pelaporan PDDIKTI.",
+     "rules": "Gunakan pencarian sebelum menelusuri pertanyaan satu per satu.",
+     "ws": [],
+     "route": "/faq"
+    }
+   ]
+  }
+ ],
+ "wsSummaryMeta": [
+  {
+   "keys": [
+    "MHS"
+   ],
+   "kategori": "MHS (Mahasiswa)",
+   "kegunaan": "Kelola data biodata, registrasi, nilai transfer, transkrip & kelulusan"
+  },
+  {
+   "keys": [
+    "PERKULIAHAN"
+   ],
+   "kategori": "PERKULIAHAN",
+   "kegunaan": "Manajemen kelas kuliah, jadwal, plotting KRS, dan rekap peserta"
+  },
+  {
+   "keys": [
+    "DOSEN"
+   ],
+   "kategori": "DOSEN",
+   "kegunaan": "Biodata dosen, penugasan homebase semester, dan aktivitas mengajar kelas"
+  },
+  {
+   "keys": [
+    "KURIKULUM"
+   ],
+   "kategori": "KURIKULUM",
+   "kegunaan": "Master mata kuliah prodi, bobot SKS, paket kurikulum & pemetaannya"
+  },
+  {
+   "keys": [
+    "REFERENSI"
+   ],
+   "kategori": "REFERENSI",
+   "kegunaan": "Tabel kamus standar nasional dari PDDIKTI sebagai referensi input"
+  },
+  {
+   "keys": [
+    "NILAI"
+   ],
+   "kategori": "NILAI",
+   "kegunaan": "Input nilai angka/huruf mahasiswa dan konfigurasi skala konversi nilai"
+  },
+  {
+   "keys": [
+    "AKTIVITAS"
+   ],
+   "kategori": "AKTIVITAS",
+   "kegunaan": "Pencatatan kegiatan non-kelas (MBKM, Skripsi, KKN, Lomba) dan konversi SKS"
+  },
+  {
+   "keys": [
+    "AUTH",
+    "LAINNYA"
+   ],
+   "kategori": "AUTH & LAINNYA",
+   "kegunaan": "Autentikasi sesi token, metadata skema dictionary, dan fungsi sistem lainnya"
+  },
+  {
+   "keys": [
+    "REKAP"
+   ],
+   "kategori": "REKAPITULASI & EXPORT",
+   "kegunaan": "Rekapitulasi dan ekspor data pelaporan"
+  }
+ ]
+}
